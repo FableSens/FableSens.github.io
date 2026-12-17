@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Où en est mon enfant en lecture ? — Fable &amp; Sens</title>
+<meta name="description" content="Quiz gratuit pour parents CP-CE1 : découvrez l'étape de lecture de votre enfant et son mini-plan de 7 jours, 15 minutes par jour.">
+<style>
+  :root{
+    --navy:#23405e; --ink:#2b2b2b; --muted:#6b7280; --bg:#faf7f1; --card:#ffffff;
+    --gold:#E8B34B; --blue:#3b6ea5; --red:#c4554d; --line:#e7e0d2; --soft:#f3ecdd;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55; padding:20px 16px 48px;}
+  .wrap{max-width:640px; margin:0 auto;}
+  header{text-align:center; margin:12px 0 22px;}
+  .brand{font-weight:700; letter-spacing:.04em; color:var(--navy); font-size:15px; text-transform:uppercase;}
+  .brand span{color:var(--gold);}
+  h1{font-size:30px; line-height:1.2; color:var(--navy); margin:10px 0 8px;}
+  .sub{color:var(--muted); font-size:16px;}
+  .syl{font-weight:800;}
+  .syl .b{color:var(--blue);} .syl .r{color:var(--red);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:26px 22px; box-shadow:0 2px 14px rgba(35,64,94,.06);}
+  .progress{height:10px; background:var(--soft); border-radius:99px; overflow:hidden; margin-bottom:8px;}
+  .progress > div{height:100%; width:0; background:linear-gradient(90deg,var(--gold),#d99a2b);
+    border-radius:99px; transition:width .35s ease;}
+  .step-label{font-size:13px; color:var(--muted); margin-bottom:18px;}
+  h2{font-size:21px; color:var(--navy); line-height:1.35; margin-bottom:6px;}
+  .hint{color:var(--muted); font-size:14.5px; margin-bottom:18px;}
+  .opt{display:block; width:100%; text-align:left; font-size:16.5px; padding:16px 18px;
+    margin-bottom:12px; background:#fff; border:2px solid var(--line); border-radius:14px;
+    cursor:pointer; transition:border-color .15s, background .15s; color:var(--ink);}
+  .opt:hover,.opt:focus{border-color:var(--gold); background:#fffaf0; outline:none;}
+  .opt:active{background:var(--soft);}
+  .btn{display:inline-block; width:100%; text-align:center; font-size:17px; font-weight:700;
+    padding:16px 20px; border:none; border-radius:14px; cursor:pointer; text-decoration:none;
+    background:var(--navy); color:#fff; margin-top:8px;}
+  .btn.gold{background:var(--gold); color:#3a2c07;}
+  .btn.ghost{background:transparent; color:var(--navy); border:2px solid var(--line); font-weight:600;}
+  .back{background:none; border:none; color:var(--muted); font-size:14px; cursor:pointer;
+    padding:6px 0; margin-top:4px;}
+  .badge{display:inline-block; background:var(--soft); border:1.5px solid var(--gold);
+    color:var(--navy); font-weight:800; font-size:15px; padding:8px 16px; border-radius:99px;
+    margin-bottom:14px;}
+  .result h2{font-size:25px;}
+  .result h3{color:var(--navy); font-size:17px; margin:20px 0 8px;}
+  .result p{margin-bottom:10px;}
+  .plan{background:var(--soft); border-radius:14px; padding:16px 18px; margin:6px 0 4px;}
+  .plan li{margin:0 0 8px 20px;}
+  .plan li:last-child{margin-bottom:0;}
+  .cta-box{border-top:1px solid var(--line); margin-top:22px; padding-top:18px;}
+  label{font-size:14.5px; font-weight:600; color:var(--navy); display:block; margin-bottom:6px;}
+  input[type=email]{width:100%; font-size:16.5px; padding:15px 16px; border:2px solid var(--line);
+    border-radius:14px; margin-bottom:10px;}
+  input[type=email]:focus{border-color:var(--gold); outline:none;}
+  .small{font-size:13px; color:var(--muted); margin-top:10px; text-align:center;}
+  .hidden{display:none;}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:26px;}
+  @media (max-width:420px){ h1{font-size:26px;} .card{padding:22px 16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Fable <span>&amp;</span> Sens</div>
+    <h1>Où en est mon enfant en lecture&nbsp;?</h1>
+    <p class="sub">8 questions, 2 minutes — et vous saurez exactement par où commencer,
+      avec un mini-plan de 7 jours. <span class="syl"><span class="b">li</span><span class="r">re</span></span>,
+      ça s'apprend pas à pas.</p>
+  </header>
+
+  <div class="card">
+    <!-- Écran de départ -->
+    <section id="screen-start">
+      <h2>Répondez en pensant à ce que votre enfant fait aujourd'hui, sans aide.</h2>
+      <p class="hint">Il n'y a pas de mauvaise réponse : chaque enfant avance à son rythme,
+        et chaque étape réussie construit la suivante. Choisissez ce qui ressemble le plus
+        à votre enfant en ce moment.</p>
+      <button class="btn gold" id="btn-start">Commencer le quiz</button>
+      <p class="small">Gratuit · Sans inscription pour voir le résultat</p>
+    </section>
+
+    <!-- Questions -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress"><div id="progress-fill"></div></div>
+      <div class="step-label" id="step-label"></div>
+      <h2 id="q-text"></h2>
+      <p class="hint" id="q-hint"></p>
+      <div id="q-options"></div>
+      <button class="back" id="btn-back">← Question précédente</button>
+    </section>
+
+    <!-- Résultat -->
+    <section id="screen-result" class="hidden result">
+      <div class="badge" id="r-badge"></div>
+      <h2 id="r-title"></h2>
+      <p id="r-meaning"></p>
+      <h3>Le prochain pas</h3>
+      <p id="r-next"></p>
+      <h3>Votre mini-plan de 7 jours (15 minutes par jour)</h3>
+      <div class="plan"><ol id="r-plan"></ol></div>
+
+      <div class="cta-box">
+        <label for="email">Recevez ce plan par e-mail, avec nos ressources gratuites de lecture</label>
+        <form id="email-form">
+          <input type="email" id="email" name="email" placeholder="votre@email.fr" required autocomplete="email">
+          <button class="btn gold" type="submit" id="email-btn">Recevoir mon plan gratuit</button>
+        </form>
+        <p class="small" id="email-msg">Un e-mail par semaine maximum. Désinscription en un clic.</p>
+      </div>
+
+      <div class="cta-box">
+        <p><strong>Pour aller plus loin, à votre rythme :</strong> notre guide
+          «&nbsp;J'apprends à lire à mon enfant&nbsp;» suit exactement ces étapes,
+          avec les mots exacts à dire chaque jour — et nos histoires syllabées
+          Lila et Léo pour s'entraîner en s'amusant.</p>
+        <a class="btn" href="https://payhip.com/FableSens" target="_blank" rel="noopener">Découvrir la boutique Fable &amp; Sens</a>
+        <button class="btn ghost" id="btn-restart">Refaire le quiz</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>Fable &amp; Sens — apprendre à lire en s'amusant, lecture syllabée CP-CE1.</footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIGURATION — À COMPLÉTER PAR AGERZAM / Muse
+   MAILERLITE_FORM_ACTION : coller ici l'URL "action" du formulaire
+   MailerLite (Forms > Embedded form > code HTML, attribut action).
+   Tant que c'est vide, le formulaire affiche un message honnête et
+   n'envoie rien. Ne jamais inventer d'endpoint.
+   ============================================================ */
+const MAILERLITE_FORM_ACTION = ""; // <-- PLACEHOLDER, aucun endpoint trouvé dans nos fichiers (2026-12-17)
+
+const QUESTIONS = [
+  { text:"Quand vous dites un mot lentement, votre enfant peut-il frapper ses syllabes ?",
+    hint:"Par exemple : cho-co-lat (3 frappes), ba-na-ne…",
+    options:[
+      ["Pas encore, il ne voit pas ce qu'on lui demande",0],
+      ["Avec votre aide, parfois",1],
+      ["Oui, pour les mots simples",2],
+      ["Oui, facilement, même pour les mots longs",3]]},
+  { text:"Les sons simples des lettres (a, i, o, u, é, l, r, f, m, p, t…), il les connaît ?",
+    hint:"Montrez une lettre : il dit le son, pas le nom de la lettre (« mmm », pas « ème »).",
+    options:[
+      ["Il en connaît très peu",0],
+      ["Quelques-uns, avec hésitation",1],
+      ["La plupart, assez vite",2],
+      ["Tous, immédiatement, sans hésiter",3]]},
+  { text:"Assembler les sons en syllabes, ça donne quoi ?",
+    hint:"Par exemple : m + a = « ma », l + ou = « lou ».",
+    options:[
+      ["Il dit les sons séparément, sans les assembler",0],
+      ["Il assemble avec votre aide, lentement",1],
+      ["Il lit les syllabes simples tout seul",2],
+      ["Il enchaîne les syllabes sans s'arrêter entre les sons",3]]},
+  { text:"Les mots de deux syllabes (moto, soupe, lune, vélo…), il les lit ?",
+    hint:"Avec les sons ou, ch, m, n, p, t, v, s…",
+    options:[
+      ["Pas encore",0],
+      ["Quelques-uns, en découpant beaucoup",1],
+      ["La plupart, tout seul",2],
+      ["Facilement, et il commence les petites phrases",3]]},
+  { text:"Les sons « on », « an », « in » (ballon, maman, lapin), il les lit ?",
+    hint:"Ce sont les sons nasaux : ils se lisent en un seul bloc.",
+    options:[
+      ["Il les lit lettre par lettre (« o-n »)",0],
+      ["Il y arrive parfois, avec aide",1],
+      ["Il les reconnaît dans les mots courants",2],
+      ["Il les lit sans y penser, même dans des mots nouveaux",3]]},
+  { text:"Les sons composés « oi », « au/eau », « eu », « ai » (roi, bateau, nuit, lait) ?",
+    hint:"Plusieurs lettres, un seul son.",
+    options:[
+      ["Il bloque dessus ou les devine",0],
+      ["Il en connaît un ou deux",1],
+      ["Il les lit dans les mots qu'il connaît",2],
+      ["Il les lit partout, même dans des mots jamais vus",3]]},
+  { text:"Devant un mot nouveau, que fait-il le plus souvent ?",
+    hint:"C'est LA question qui dit tout sur sa stratégie de lecture.",
+    options:[
+      ["Il devine d'après l'image ou la première lettre",0],
+      ["Il essaie de deviner, puis abandonne",1],
+      ["Il décode syllabe par syllabe, lentement",2],
+      ["Il décode tout seul et se corrige si ça ne veut rien dire",3]]},
+  { text:"Une petite phrase ou un mini-texte, il le lit comment ? Et en dictée ?",
+    hint:"Fluidité, compréhension, et écrire des mots simples sous dictée (moto, lune…).",
+    options:[
+      ["Il ne lit pas encore de phrase",0],
+      ["Mot à mot, et il oublie le début en arrivant à la fin",1],
+      ["Il lit la phrase et peut raconter ce qu'il a lu ; dictée de mots simples réussie",2],
+      ["Il lit avec fluidité, comprend, et écrit sous dictée sans grande difficulté",3]]}
+];
+
+/* Étapes alignées sur le guide « J'apprends à lire à mon enfant » (Étapes 0 à 6).
+   Score total : 0 à 24. */
+const STAGES = [
+  { max:3, badge:"Étape 0 — L'oreille d'abord",
+    title:"Votre enfant construit ses oreilles de lecteur",
+    meaning:"C'est la fondation de tout le reste : avant les lettres, l'oreille apprend à entendre les syllabes et les sons dans les mots. C'est une vraie étape de lecture, pas une attente.",
+    next:"Jouer avec les sons, sans lettres : frapper les syllabes, trouver le premier son d'un mot, fusionner à l'oral (« je dis mmm…aaa, quel mot ça fait ? »). Dix minutes de jeux par jour, jamais de fiches.",
+    plan:["Frapper les syllabes de 5 mots du quotidien (ba-na-ne, cho-co-lat…).",
+          "« Quel est le premier son de bol ? » — 5 mots, en jouant.",
+          "Fusion orale : « je dis lll…aaa » → il trouve « la ».",
+          "Comptines et jeux de rimes : trouver un mot qui rime avec « chat ».",
+          "Le sac à sons : piocher un objet, dire son premier son.",
+          "Rejouer les jeux préférés de la semaine, en le laissant mener.",
+          "Petit contrôle en jeu : syllabes frappées + premiers sons trouvés = prêt pour l'Étape 1."]},
+  { max:7, badge:"Étape 1 — Les premiers sons",
+    title:"Votre enfant entre dans le code des lettres",
+    meaning:"Il découvre que les lettres font des sons, et que ces sons s'assemblent. Les voyelles et les consonnes qui se prolongent (l, r, f, j) sont ses premiers outils — la fusion des syllabes est LE déclic de cette étape.",
+    next:"Présenter les voyelles a, i, o, u, é puis l, r, f, j — environ deux nouveaux sons par semaine — et assembler dès le premier jour : la, li, lo, lu, lé.",
+    plan:["Le son a : l'écouter, le dire, le tracer dans l'air, puis la, ra, fa.",
+          "Le son i : li, ri, fi — petit jeu de lecture de syllabes.",
+          "Le son o : lo, ro, fo — mélanger avec les syllabes déjà connues.",
+          "Le son u : lu, ru, fu — lire « Lila a lu » ensemble, lentement.",
+          "Le son é : lé, ré, fé — chasse aux syllabes dans un album.",
+          "Révision en jeu : cartes syllabes, il lit, vous chronométrez en riant.",
+          "Contrôle doux : 9 sons sur 10 reconnus sans hésiter = prêt pour l'Étape 2."]},
+  { max:11, badge:"Étape 2 — Les premiers mots",
+    title:"Votre enfant lit ses premiers vrais mots",
+    meaning:"Le son « ou » (deux lettres, un seul son) et les consonnes courtes ouvrent la porte des mots de deux syllabes : moto, soupe, lune. C'est le moment où la lecture devient « pour de vrai » à ses yeux.",
+    next:"Présenter « ou » comme un bloc unique, puis m, n, p, t, b, d, v, ch, s, z. Lire des mots de deux syllabes chaque jour, et commencer les premières histoires syllabées.",
+    plan:["Le bloc « ou » : lou, mou, soupe — une seule carte, un seul son.",
+          "Les sons m et n : moto, lune, maman — lecture de mots.",
+          "Les sons p et t : papa, tomate — sons courts et secs, sans « e » ajouté.",
+          "Le son ch : bouche, chat — mini-dictée : moto, soupe, lune.",
+          "Les sons v, s, z : vélo, samedi — première petite phrase lue seul.",
+          "Histoire syllabée courte : il lit, vous aidez seulement si besoin.",
+          "Contrôle doux : mots de deux syllabes lus sans aide = prêt pour l'Étape 3."]},
+  { max:14, badge:"Étape 3 — Les sons nasaux",
+    title:"Votre enfant apprivoise on, an, in",
+    meaning:"Les sons nasaux sont le grand morceau de cette étape : ballon, maman, lapin. Présentés comme des blocs, avec le petit truc du nez pincé, ils deviennent vite évidents.",
+    next:"Présenter on, an, in, un comme des blocs uniques, plus les lettres finales muettes (« le t de pont se voit mais ne s'entend pas »).",
+    plan:["Le bloc « on » : ballon, pont — pincer le nez pour sentir le son nasal.",
+          "Le bloc « an » : maman, enfant — lecture de mots en an.",
+          "Le bloc « in » : lapin, jardin — distinguer on / an / in à l'oreille.",
+          "Le bloc « un » + lettres muettes : brun, pont, grand.",
+          "Mots de 2–3 syllabes avec nasales : chambre, kangourou, grande.",
+          "Mini-dictée : maman, lapin, pont — puis phrase « Le lapin est dans le jardin ».",
+          "Contrôle doux : nasales lues sans « voyelle + n » = prêt pour l'Étape 4."]},
+  { max:17, badge:"Étape 4 — Les beaux sons composés",
+    title:"Votre enfant lit oi, eau, eu, ai",
+    meaning:"Roi, bateau, nuit, lait : plusieurs lettres, un seul son. Votre enfant a maintenant une grande partie du code — la lecture des petites histoires devient fluide et plaisante.",
+    next:"Présenter oi, au/eau, eu, è/ai/ei, oin, ui — toujours un graphème = un bloc = un son. « Eau », trois lettres pour un son, c'est le record que les enfants adorent.",
+    plan:["Le bloc « oi » : roi, trois, étoile.",
+          "Les blocs « au » et « eau » : bateau, oiseau — le record des trois lettres.",
+          "Le bloc « eu » : bleu, jeu, heureux.",
+          "Le son « è » et ses écritures ai/ei : lait, reine, forêt.",
+          "Les blocs « oin » et « ui » : loin, nuit, pluie.",
+          "Histoire syllabée complète lue par votre enfant, du début à la fin.",
+          "Contrôle doux : oi/eau/eu/ai lus sans revenir lettre par lettre = prêt pour l'Étape 5."]},
+  { max:20, badge:"Étape 5 — Les lettres malicieuses",
+    title:"Votre enfant déjoue les pièges de c et g",
+    meaning:"Citron, girafe, montagne, éléphant : c et g changent de son selon la lettre qui suit. Présentée comme un jeu de détective, cette règle devient un plaisir plutôt qu'un piège.",
+    next:"Le jeu du détective : « Le c regarde qui le suit : devant e ou i, il devient doux. » Puis ç, gn, ph, ain/ein, ien, ion — toujours en blocs.",
+    plan:["Le c doux devant e, i : citron, ciel — jeu de détective.",
+          "Le g doux devant e, i : girafe, nuage.",
+          "Le bloc « gn » : montagne, agneau — avec le mot-image de la montagne.",
+          "Le bloc « ph » : éléphant, photo.",
+          "Les blocs « ien » et « ion » : chien, avion.",
+          "Les blocs « ain/ein » : certain, plein — mini-dictée : citron, chien, avion.",
+          "Contrôle doux : règles de c et g appliquées sans rappel = prêt pour l'Étape 6."]},
+  { max:24, badge:"Étape 6 — Vers la fluidité",
+    title:"Votre enfant décode presque tout, tout seul",
+    meaning:"Fille, soleil, grenouille, nation : il ne reste que les dernières graphies (ill, -tion, x) et surtout la fluidité. Votre enfant tente de décoder au lieu de deviner — c'est le signe le plus sûr d'un lecteur en route.",
+    next:"La famille « ill » par familles de mots (fille, soleil, travail, grenouille), « -tion » en bloc, et de vrais petits livres entiers lus chaque jour pour la fluidité et le plaisir.",
+    plan:["La famille « ill » : fille, famille, papillon.",
+          "« ail / eil / ouil » : travail, soleil, grenouille.",
+          "Le bloc « -tion » : nation, attention — dans les mots longs.",
+          "Les valeurs de x : taxi, exemple, deux.",
+          "Lecture d'un petit livre entier, à voix haute, sans interrompre.",
+          "Relecture du même livre : mesurer la fluidité gagnée, la célébrer.",
+          "Cap sur la bibliothèque : choisir ensemble le prochain livre, lui laisser mener."]}
+];
+
+let current = 0;
+const answers = new Array(QUESTIONS.length).fill(null);
+const $ = id => document.getElementById(id);
+
+function show(screen){
+  ["screen-start","screen-quiz","screen-result"].forEach(s =>
+    $(s).classList.toggle("hidden", s !== screen));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  $("progress-fill").style.width = (current / QUESTIONS.length * 100) + "%";
+  $("step-label").textContent = "Question " + (current + 1) + " sur " + QUESTIONS.length;
+  $("q-text").textContent = q.text;
+  $("q-hint").textContent = q.hint;
+  $("btn-back").style.visibility = current === 0 ? "hidden" : "visible";
+  const box = $("q-options");
+  box.innerHTML = "";
+  q.options.forEach(([label, score]) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button"; b.textContent = label;
+    b.addEventListener("click", () => {
+      answers[current] = score;
+      if (current < QUESTIONS.length - 1){ current++; renderQuestion(); }
+      else showResult();
+    });
+    box.appendChild(b);
+  });
+}
+
+function stageFor(score){
+  return STAGES.find(s => score <= s.max) || STAGES[STAGES.length - 1];
+}
+
+function showResult(){
+  const score = answers.reduce((a,b) => a + (b || 0), 0);
+  const st = stageFor(score);
+  $("r-badge").textContent = st.badge;
+  $("r-title").textContent = st.title;
+  $("r-meaning").textContent = st.meaning;
+  $("r-next").textContent = st.next;
+  const plan = $("r-plan"); plan.innerHTML = "";
+  st.plan.forEach(day => {
+    const li = document.createElement("li"); li.textContent = day; plan.appendChild(li);
+  });
+  show("screen-result");
+}
+
+$("btn-start").addEventListener("click", () => { current = 0; show("screen-quiz"); renderQuestion(); });
+$("btn-back").addEventListener("click", () => { if (current > 0){ current--; renderQuestion(); } });
+$("btn-restart").addEventListener("click", () => {
+  current = 0; answers.fill(null); show("screen-start");
+});
+
+$("email-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  if (!email) return;
+  if (!MAILERLITE_FORM_ACTION){
+    /* Aucun endpoint configuré : on ne simule pas une inscription. */
+    $("email-msg").textContent =
+      "L'envoi par e-mail arrive très bientôt. En attendant, gardez cette page en favori : votre plan est juste au-dessus.";
+    return;
+  }
+  const data = new FormData();
+  data.append("fields[email]", email);
+  fetch(MAILERLITE_FORM_ACTION, {method:"POST", body:data, mode:"no-cors"})
+    .then(() => { $("email-msg").textContent =
+      "Merci ! Vérifiez votre boîte e-mail pour confirmer et recevoir votre plan."; })
+    .catch(() => { $("email-msg").textContent =
+      "Oups, l'envoi n'a pas fonctionné. Réessayez dans un instant."; });
+});
+</script>
+</body>
+</html>
